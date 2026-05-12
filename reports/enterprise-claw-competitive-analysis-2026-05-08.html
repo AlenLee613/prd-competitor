@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>企业级智能体 Claw 竞品分析报告 | 2026年5月</title>
+<style>
+:root {
+  --primary: #1a56db;
+  --primary-light: #3b82f6;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --bg-dark: #0f172a;
+  --bg-card: #1e293b;
+  --bg-card-hover: #273449;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --border: #334155;
+  --radius: 10px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+/* Header */
+.report-header {
+  background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 50%, #1a2740 100%);
+  border-bottom: 3px solid var(--primary);
+  padding: 48px 0 36px;
+  margin-bottom: 32px;
+}
+.report-header .badge {
+  display: inline-block;
+  background: var(--primary);
+  color: #fff;
+  padding: 4px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  letter-spacing: 1px;
+}
+.report-header h1 {
+  font-size: 36px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.report-header .meta {
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin-top: 12px;
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.report-header .meta span { display: flex; align-items: center; gap: 6px; }
+
+/* Section */
+.section {
+  margin-bottom: 40px;
+}
+.section-title {
+  font-size: 22px;
+  font-weight: 700;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--primary);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-title .icon { font-size: 24px; }
+
+/* Signal Cards */
+.signal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.signal-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 20px;
+  border-left: 4px solid var(--primary);
+  transition: transform 0.2s, background 0.2s;
+}
+.signal-card:hover { background: var(--bg-card-hover); transform: translateY(-2px); }
+.signal-card.strong { border-left-color: var(--danger); }
+.signal-card.medium { border-left-color: var(--warning); }
+.signal-card.positive { border-left-color: var(--success); }
+.signal-card .label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+.signal-card .value {
+  font-size: 28px;
+  font-weight: 800;
+}
+.signal-card .desc { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+.signal-card.strong .value { color: var(--danger); }
+.signal-card.medium .value { color: var(--warning); }
+.signal-card.positive .value { color: var(--success); }
+
+/* Card */
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  transition: background 0.2s;
+}
+.card:hover { background: var(--bg-card-hover); }
+.card h3 { font-size: 16px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.card h4 { font-size: 14px; color: var(--primary-light); margin: 12px 0 8px; }
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 14px;
+}
+th {
+  background: rgba(26, 86, 219, 0.2);
+  padding: 10px 14px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--primary-light);
+  border-bottom: 2px solid var(--border);
+}
+td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+tr:hover td { background: rgba(255,255,255,0.02); }
+
+/* Badges */
+.badge-r { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+.badge-red { background: rgba(239,68,68,0.2); color: #fca5a5; }
+.badge-yellow { background: rgba(245,158,11,0.2); color: #fcd34d; }
+.badge-green { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+.badge-blue { background: rgba(59,130,246,0.2); color: #93c5fd; }
+.badge-purple { background: rgba(167,139,250,0.2); color: #c4b5fd; }
+
+/* Progress Bar */
+.progress-bar {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--border);
+  overflow: hidden;
+  margin: 6px 0;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 1s ease;
+}
+.progress-fill.red { background: var(--danger); }
+.progress-fill.yellow { background: var(--warning); }
+.progress-fill.green { background: var(--success); }
+.progress-fill.blue { background: var(--primary-light); }
+
+/* Comparison Grid */
+.comp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 20px;
+}
+
+/* Timeline */
+.timeline-item {
+  display: flex;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.timeline-date {
+  min-width: 80px;
+  color: var(--primary-light);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* Logic Chain */
+.logic-chain {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 16px 0;
+  font-size: 13px;
+}
+.logic-node {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 12px;
+}
+.logic-node.trigger { background: rgba(239,68,68,0.15); color: #fca5a5; }
+.logic-node.path { background: rgba(245,158,11,0.15); color: #fcd34d; }
+.logic-node.impact { background: rgba(59,130,246,0.15); color: #93c5fd; }
+.logic-node.conclusion { background: rgba(16,185,129,0.15); color: #6ee7b7; }
+.logic-arrow { color: var(--text-secondary); font-size: 16px; }
+
+/* SWOT */
+.swot-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.swot-box {
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.swot-box.s { background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.3); }
+.swot-box.w { background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.3); }
+.swot-box.o { background: rgba(59,130,246,0.08); border: 1px solid rgba(59,130,246,0.3); }
+.swot-box.t { background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.3); }
+.swot-box h4 { font-size: 14px; margin-bottom: 10px; }
+.swot-box ul { margin-left: 20px; font-size: 13px; color: var(--text-secondary); }
+.swot-box li { margin-bottom: 6px; }
+
+/* Recommendation Card */
+.rec-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  position: relative;
+}
+.rec-card.rank-1 { border-color: rgba(255,215,0,0.4); box-shadow: 0 0 30px rgba(255,215,0,0.05); }
+.rec-card.rank-2 { border-color: rgba(192,192,192,0.3); }
+.rec-card.rank-3 { border-color: rgba(205,127,50,0.3); }
+.rec-card .rank-badge {
+  position: absolute; top: -12px; right: 20px;
+  font-size: 32px;
+}
+.rec-card h3 { font-size: 18px; margin-bottom: 8px; }
+.rec-card .stocks { color: var(--text-secondary); font-size: 13px; margin-bottom: 12px; }
+.rec-card .stars { color: var(--warning); font-size: 16px; }
+
+/* Fact cards */
+.fact-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+.fact-card {
+  background: rgba(59,130,246,0.08);
+  border: 1px solid rgba(59,130,246,0.2);
+  border-radius: var(--radius);
+  padding: 14px;
+  text-align: center;
+}
+.fact-card .num {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--primary-light);
+}
+.fact-card .label { font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
+
+/* Footer */
+.report-footer {
+  margin-top: 48px;
+  padding: 32px 0;
+  border-top: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+.report-footer h4 { color: var(--text-primary); margin-bottom: 8px; font-size: 13px; }
+
+/* Links */
+a { color: var(--primary-light); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Matrix */
+.matrix-cell { text-align: center; }
+.matrix-cell.high { color: #6ee7b7; font-weight: 700; }
+.matrix-cell.mid { color: #fcd34d; font-weight: 600; }
+.matrix-cell.low { color: #fca5a5; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .report-header h1 { font-size: 24px; }
+  .swot-grid { grid-template-columns: 1fr; }
+  .comp-grid { grid-template-columns: 1fr; }
+  table { font-size: 12px; }
+  th, td { padding: 6px 8px; }
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.section { animation: fadeInUp 0.5s ease; }
+</style>
+</head>
+<body>
+
+<!-- ==================== HEADER ==================== -->
+<header class="report-header">
+<div class="container">
+  <div class="badge">竞品深度分析</div>
+  <h1>企业级智能体「Claw」竞品分析报告</h1>
+  <div class="meta">
+    <span>T 2026年5月8日</span>
+    <span>T 版本 v2.3</span>
+    <span>T 覆盖范围：全球 + 中国</span>
+    <span>T 分析深度：完整（含资金/估值/情绪维度）</span>
+  </div>
+</div>
+</header>
+
+<main class="container">
+
+<!-- ==================== 1. 执行摘要 ==================== -->
+<section class="section">
+<h2 class="section-title"><span class="icon">T</span> 执行摘要</h2>
+
+<div class="signal-grid">
+  <div class="signal-card strong">
+    <div class="label">政策信号</div>
+    <div class="value">🔴 强驱动</div>
+    <div class="desc">工信部首批OpenClaw基线评估；国家安全部发布"龙虾安全养殖手册"；国产替代政策明确</div>
+  </div>
+  <div class="signal-card strong">
+    <div class="label">产业信号</div>
+    <div class="value">🔴 爆发期</div>
+    <div class="desc">2026年"千虾争霸"；OpenClaw GitHub 30万星；全球4827家创业公司基于OpenClaw</div>
+  </div>
+  <div class="signal-card strong">
+    <div class="label">资金信号</div>
+    <div class="value">🔴 资本狂热</div>
+    <div class="desc">融资总额超87亿美元；MiniMax市销率48倍+；头部项目6个月估值涨400%</div>
+  </div>
+  <div class="signal-card medium">
+    <div class="label">估值信号</div>
+    <div class="value">🟡 偏高</div>
+    <div class="desc">行业PS 25-40倍 vs 机构合理区间8-15倍；泡沫风险积累中</div>
+  </div>
+  <div class="signal-card strong">
+    <div class="label">情绪信号</div>
+    <div class="value">🔴 极度乐观</div>
+    <div class="desc">OpenClaw占OpenRouter 95% Token消耗；媒体/分析师一致看多</div>
+  </div>
+</div>
+
+<div class="card">
+<h3>T 核心判断</h3>
+<p><strong>短期（1-3个月）</strong>：市场仍处"跑马圈地"阶段，腾讯/阿里/字节密集发布产品，OpenClaw安全漏洞（258个，含12个超危）引发国产替代加速。</p>
+<p><strong>中期（6-12个月）</strong>：行业将从"千虾争霸"走向寡头分化，预计每个生态位存活3-5家。具备全栈能力（平台+模型+生态）的厂商将胜出。</p>
+<p><strong>长期（1-3年）</strong>：企业级AI Agent市场2030年预计突破470亿美元。竞争焦点从"谁的模型更好"转向"谁能把模型用好"——安全管控、企业集成、ROI可量化是决胜关键。</p>
+</div>
+</section>
+
+<!-- ==================== 2. 市场格局总览 ==================== -->
+<section class="section">
+<h2 class="section-title"><span class="icon">O</span> 市场格局总览</h2>
+
+<div class="fact-row">
+  <div class="fact-card"><div class="num">$8,720亿</div><div class="label">全球AI大模型市场（2025）</div></div>
+  <div class="fact-card"><div class="num">30万+</div><div class="label">OpenClaw GitHub星标</div></div>
+  <div class="fact-card"><div class="num">4,827</div><div class="label">基于OpenClaw的创业公司</div></div>
+  <div class="fact-card"><div class="num">$87亿+</div><div class="label">生态融资总额</div></div>
+  <div class="fact-card"><div class="num">$470亿</div><div class="label">2030年市场预测</div></div>
+  <div class="fact-card"><div class="num">67%</div><div class="label">财富500强部署率</div></div>
+</div>
+
+<h3 style="margin-top:28px; margin-bottom:12px;">竞品生态图谱</h3>
+<table>
+<tr><th>阵营</th><th>代表产品</th><th>定位</th><th>核心壁垒</th><th>企业级成熟度</th></tr>
+<tr>
+  <td><strong>🌍 开源原生</strong></td>
+  <td>OpenClaw, NanoClaw, CountBot</td>
+  <td>开源框架/DIY套件</td>
+  <td>社区生态、灵活性</td>
+  <td><span class="badge-r badge-yellow">🟡 需自行构建</span></td>
+</tr>
+<tr>
+  <td><strong>🐧 腾讯系</strong></td>
+  <td>QClaw, WorkBuddy, ClawPro</td>
+  <td>全栈"养虾车间"</td>
+  <td>微信10亿+用户生态</td>
+  <td><span class="badge-r badge-green">🟢 专有云版</span></td>
+</tr>
+<tr>
+  <td><strong>🐂 阿里系</strong></td>
+  <td>CoPaw, 悟空(Wukong), QoderWork</td>
+  <td>企业级Agent平台</td>
+  <td>钉钉2000万+组织</td>
+  <td><span class="badge-r badge-green">🟢 全球首个</span></td>
+</tr>
+<tr>
+  <td><strong>🎵 字节系</strong></td>
+  <td>ArkClaw, 豆包, 飞书aily</td>
+  <td>轻量SaaS+极致产品化</td>
+  <td>飞书协作生态</td>
+  <td><span class="badge-r badge-yellow">🟡 快速迭代</span></td>
+</tr>
+<tr>
+  <td><strong>🤖 模型厂商</strong></td>
+  <td>智谱AutoClaw, KimiClaw, MaxClaw</td>
+  <td>模型驱动的Agent</td>
+  <td>自有大模型</td>
+  <td><span class="badge-r badge-yellow">🟡 差异化</span></td>
+</tr>
+<tr>
+  <td><strong>🌎 国际巨头</strong></td>
+  <td>Claude Cowork, OpenAI Codex, Gemini Agent</td>
+  <td>全球企业级平台</td>
+  <td>前沿模型+全球化</td>
+  <td><span class="badge-r badge-green">🟢 成熟</span></td>
+</tr>
+</table>
+</section>
+
+<!-- ==================== 3. 核心竞品深度分析 ==================== -->
+<section class="section">
+<h2 class="section-title"><span class="icon">M</span> 核心竞品深度对比</h2>
+
+<!-- 3.1 腾讯系 -->
+<div class="card">
+<h3>T 腾讯系 — "养虾车间"全矩阵</h3>
+<table>
+<tr><th>维度</th><th>QClaw</th><th>WorkBuddy</th><th>ClawPro (ADP)</th></tr>
+<tr>
+  <td>定位</td><td>C端个人AI管家</td><td>企业级数字员工</td><td>企业级Agent管控平台</td>
+</tr>
+<tr>
+  <td>部署方式</td><td>本地安装，微信扫码</td><td>本地安装，开箱即用</td><td>云端部署 + 专有云版</td>
+</tr>
+<tr>
+  <td>核心特色</td><td>微信远程操控、零配置、免费</td><td>多Agent并行、20+技能包、Plan/Craft双模式</td><td>统一管控台、三级Token配额、四层安全防护、SkillHub</td>
+</tr>
+<tr>
+  <td>模型支持</td><td>Kimi, MiniMax + 自定义API</td><td>混元、DeepSeek、GLM、Kimi等</td><td>全模型适配</td>
+</tr>
+<tr>
+  <td>目标用户</td><td>普通消费者</td><td>职场办公人群</td><td>中大型企业/政企</td>
+</tr>
+<tr>
+  <td>价格</td><td>内测免费</td><td>¥0 ~ ¥198/人/月（企业版）</td><td>¥88 ~ ¥4,880/月</td>
+</tr>
+<tr>
+  <td>关键优势</td><td>微信10亿+入口、零门槛</td><td>141位行业专家体系、跨IM远程指挥</td><td>工信部认证、专有云部署</td>
+</tr>
+<tr>
+  <td>关键短板</td><td>功能深度不足、尚未商业化</td><td>企业版5月15日涨价154%</td><td>仅支持云端、定制灵活性有限</td>
+</tr>
+</table>
+
+<div class="logic-chain">
+<span class="logic-node trigger">微信入口</span><span class="logic-arrow">→</span>
+<span class="logic-node path">C端用户习惯养成</span><span class="logic-arrow">→</span>
+<span class="logic-node path">WorkBuddy办公渗透</span><span class="logic-arrow">→</span>
+<span class="logic-node impact">ClawPro企业级锁定</span><span class="logic-arrow">→</span>
+<span class="logic-node conclusion">全生命周期闭环</span>
+</div>
+</div>
+
+<!-- 3.2 阿里系 -->
+<div class="card">
+<h3>T 阿里系 — 悟空(Wukong)平台 + CoPaw</h3>
+<table>
+<tr><th>维度</th><th>CoPaw（通义实验室）</th><th>悟空 Wukong</th><th>QoderWork</th></tr>
+<tr>
+  <td>定位</td><td>本地部署AI Agent</td><td>全球首个企业级Agent原生平台</td><td>桌面AI办公助手</td>
+</tr>
+<tr>
+  <td>发布日期</td><td>2026年初</td><td>2026年3月17日</td><td>2026年初</td>
+</tr>
+<tr>
+  <td>核心特色</td><td>四层记忆系统（对话/每日/长期/档案）、12+国产模型</td><td>CLI化改造钉钉、Skill Market、OPT十大行业方案</td><td>Mac版优先、轻量化、权限控制谨慎</td>
+</tr>
+<tr>
+  <td>生态整合</td><td>钉钉/飞书/QQ原生适配</td><td>淘宝/支付宝/1688/阿里云Skill接入</td><td>钉钉生态</td>
+</tr>
+<tr>
+  <td>目标用户</td><td>开发者/极客</td><td>2000万+钉钉企业组织</td><td>Mac办公用户</td>
+</tr>
+<tr>
+  <td>安全体系</td><td>本地运行</td><td>企业级身份验证+安全沙箱+全链路审计</td><td>沙箱隔离</td>
+</tr>
+<tr>
+  <td>关键优势</td><td>四层记忆系统业界领先、Apache 2.0开源</td><td>CEO吴泳铭亲自挂帅、阿里商业生态全接入</td><td>轻量易用</td>
+</tr>
+<tr>
+  <td>关键短板</td><td>审计日志不完善、配置流程复杂</td><td>2026年3月才Beta，生态尚需验证</td><td>仅Mac端、功能较浅</td>
+</tr>
+</table>
+
+<div class="logic-chain">
+<span class="logic-node trigger">钉钉2000万组织</span><span class="logic-arrow">→</span>
+<span class="logic-node path">悟空Beta邀测</span><span class="logic-arrow">→</span>
+<span class="logic-node path">阿里商业Skill接入</span><span class="logic-arrow">→</span>
+<span class="logic-node impact">全球最大toB Skill市场</span><span class="logic-arrow">→</span>
+<span class="logic-node conclusion">B端AI Agent生态霸主</span>
+</div>
+</div>
+
+<!-- 3.3 字节系 -->
+<div class="card">
+<h3>T 字节系 — 极致产品化路线</h3>
+<table>
+<tr><th>维度</th><th>ArkClaw</th><th>豆包(Doubao)</th><th>飞书aily</th></tr>
+<tr>
+  <td>定位</td><td>云上SaaS版Agent</td><td>AI助手（C端+B端）</td><td>企业级Agent平台</td>
+</tr>
+<tr>
+  <td>核心特色</td><td>极致轻量部署、登录即用、预置技能丰富</td><td>日均Token超100万亿、用户规模领先</td><td>自然语言创建Agent、飞书生态无缝联动</td>
+</tr>
+<tr>
+  <td>关键优势</td><td>Coze(扣子)700+插件、抖音生态</td><td>12M+月活(3个月增长)、推理芯片自研</td><td>飞书协作场景天然适配</td>
+</tr>
+<tr>
+  <td>关键短板</td><td>企业级安全管控待加强</td><td>Agent深度较浅、偏对话式</td><td>仅限飞书生态</td>
+</tr>
+</table>
+</div>
+
+<!-- 3.4 国际巨头 -->
+<div class="card">
+<h3>T 国际对标 — Anthropic vs OpenAI vs Google</h3>
+<table>
+<tr><th>维度</th><th>Anthropic (Claude Cowork/Code)</th><th>OpenAI (Codex)</th><th>Google (Gemini Agent)</th></tr>
+<tr>
+  <td>企业市场份额</td><td>30.6%（2026年3月）</td><td>35.2%</td><td>~4%</td>
+</tr>
+<tr>
+  <td>核心产品</td><td>Claude Code + Cowork（11款插件）</td><td>Codex（400万活跃用户）</td><td>Vertex AI Agent Builder</td>
+</tr>
+<tr>
+  <td>关键壁垒</td><td>"宪法AI"安全框架、金融/医疗合规</td><td>品牌认知度、开发者生态</td><td>TPU+Gemini+GCP全栈</td>
+</tr>
+<tr>
+  <td>增长驱动</td><td>14个月增长7倍+，企业工具为核心</td><td>ChatGPT品牌+C端基数</td><td>Google生态绑定</td>
+</tr>
+<tr>
+  <td>年收入（2026E）</td><td>$300亿（已反超OpenAI）</td><td>$250亿</td><td>未单独披露</td>
+</tr>
+<tr>
+  <td>中国市场影响</td><td>间接（通过API/合规壁垒）</td><td>间接（通过Azure）</td><td>间接</td>
+</tr>
+</table>
+</div>
+
+<!-- 3.5 其他中国玩家 -->
+<div class="card">
+<h3>T 其他重要中国玩家</h3>
+<table>
+<tr><th>产品</th><th>厂商</th><th>定位</th><th>特色</th><th>不足</th></tr>
+<tr><td>AutoClaw（澳龙）</td><td>智谱AI</td><td>安全优先的Agent</td><td>元数据自修复、安全防护突出、适配飞书</td><td>执行链路不稳定、积分制半付费、缺官方文档</td></tr>
+<tr><td>LobsterAI</td><td>网易有道</td><td>综合能力型Agent</td><td>全本地存储隐私最强、支持钉钉/飞书/QQ</td><td>内置技能少、安全审核待加强</td></tr>
+<tr><td>KimiClaw</td><td>月之暗面</td><td>云端Agent</td><td>Kimi模型长文本优势</td><td>功能深度不足</td></tr>
+<tr><td>MaxClaw</td><td>MiniMax</td><td>模型驱动Agent</td><td>MiniMax Agent 2.0、港股上市(3826亿港元市值)</td><td>估值偏高(PS 48x)、亏损中</td></tr>
+<tr><td>CountBot</td><td>开源社区</td><td>极轻量Agent</td><td>MIT开源、21K行代码、30MB内存、免费</td><td>功能相对简单</td></tr>
+<tr><td>EasyClaw</td><td>猎豹开源</td><td>边缘部署Agent</td><td>Apache 2.0、3分钟部署、云边协同</td><td>生态尚小</td></tr>
+</table>
+</div>
+</section>
+
+<!-- ==================== 3.6 ZeroClaw 深度分析 ==================== -->
+<section class="section">
+<h2 class="section-title"><span class="icon">🦀</span> 开源生态专项：ZeroClaw — Rust原生的Agent运行时基础设施</h2>
+
+<div class="card" style="border-left: 4px solid #f472b6;">
+<h3>🦀 项目基因</h3>
+<table>
+<tr><th style="width: 120px;">维度</th><th>详情</th></tr>
+<tr><td>诞生时间</td><td>2026年2月中旬（OpenClaw爆红后两周内）</td></tr>
+<tr><td>开发语言</td><td><strong>100% Rust</strong> — 单静态二进制，无GC停顿，编译时内存安全保证</td></tr>
+<tr><td>核心团队</td><td>哈佛/MIT学生 + Sundai.Club社区成员</td></tr>
+<tr><td>官方仓库</td><td><code>zeroclaw-labs/zeroclaw</code>（约27,300 Stars）；⚠️ 注意 <code>openagen/zeroclaw</code> 已被官方声明为冒充版本</td></tr>
+<tr><td>许可证</td><td>MIT / Apache 2.0 双许可</td></tr>
+<tr><td>官方域名</td><td><a href="https://zeroclawlabs.ai" target="_blank">zeroclawlabs.ai</a></td></tr>
+</table>
+</div>
+
+<div class="card">
+<h3>T 一句定调</h3>
+<p style="font-size:16px; color: var(--primary-light); font-weight: 600;">
+"ZeroClaw 不是聊天机器人，也不是 OpenClaw 的功能复刻——它是 <strong>Agentic Workflows 的运行时操作系统</strong>，将 AI Agent 变成系统守护进程（Daemon），行为类似操作系统服务，而非脚本拼接的应用。"
+</p>
+<p style="font-size:14px; color: var(--text-secondary); margin-top: 8px;">
+更准确地说，ZeroClaw = 个人版 Agent Runtime × 消息驱动的多入口 Automation Hub × 带强安全约束的本地 AI Control Plane。
+</p>
+</div>
+
+<!-- 性能对比 -->
+<div class="card">
+<h3>⚡ 性能对比：ZeroClaw vs OpenClaw</h3>
+<table>
+<tr><th>指标</th><th style="color:#f472b6;">ZeroClaw (Rust)</th><th style="color:#ef4444;">OpenClaw (Node.js)</th><th>倍率</th></tr>
+<tr><td>二进制大小</td><td style="color:#6ee7b7; font-weight:700;">~3.4 – 8.8 MB</td><td>~28MB + Node.js 运行时 (~390MB)</td><td><span class="badge-r badge-green">体积缩小 98%</span></td></tr>
+<tr><td>空闲内存</td><td style="color:#6ee7b7; font-weight:700;">&lt; 4 MB（空闲约 3.9MB）</td><td>~394 MB</td><td><span class="badge-r badge-green">内存节省 ~99%</span></td></tr>
+<tr><td>冷启动时间</td><td style="color:#6ee7b7; font-weight:700;">&lt; 10 ms</td><td>数秒 ~ 500+ 秒（低配设备）</td><td><span class="badge-r badge-green">快 100-10000x</span></td></tr>
+<tr><td>最低硬件</td><td style="color:#6ee7b7; font-weight:700;">树莓派 / $10 低功耗板</td><td>需 Mac mini 级别</td><td>—</td></tr>
+<tr><td>运行时依赖</td><td style="color:#6ee7b7; font-weight:700;">零依赖（单静态二进制）</td><td>Node.js + npm 生态</td><td>—</td></tr>
+</table>
+</div>
+
+<!-- 技术架构 -->
+<div class="card">
+<h3>T Trait驱动可插拔架构</h3>
+<p style="font-size:13px; color: var(--text-secondary); margin-bottom: 12px;">ZeroClaw 的核心架构哲学：一切皆可替换。Provider、Channel、Tool、Memory、Security 全部通过 Rust Trait 抽象。</p>
+
+<table>
+<tr><th>抽象层</th><th>支持范围</th><th>说明</th></tr>
+<tr>
+  <td><strong>Provider 层</strong></td>
+  <td>Anthropic, OpenAI, Google Gemini, DeepSeek, Groq, Ollama, OpenRouter 等 <strong>25+</strong></td>
+  <td>内置容灾：自动重试、指数退避、API Key 轮转、模型故障转移</td>
+</tr>
+<tr>
+  <td><strong>Channel 层</strong></td>
+  <td>Telegram, Discord, Slack, Signal, iMessage, Matrix, 飞书, 钉钉, 微信企业, MQTT 等 <strong>20+</strong></td>
+  <td>消息驱动多入口，Agent 长期驻留在渠道中</td>
+</tr>
+<tr>
+  <td><strong>Tool 层</strong></td>
+  <td>文件系统、Shell、浏览器、HTTP、GPIO/I2C/SPI/USB</td>
+  <td>可控制物理硬件（树莓派 GPIO 等），OpenClaw 完全不具备</td>
+</tr>
+<tr>
+  <td><strong>Memory 层</strong></td>
+  <td>SQLite + 向量搜索 + FTS5 全文搜索</td>
+  <td>混合记忆引擎，支持语义召回</td>
+</tr>
+<tr>
+  <td><strong>Security 层</strong></td>
+  <td>多层防御（见下文）</td>
+  <td>编译时 + 运行时双重保障</td>
+</tr>
+</table>
+
+<div class="logic-chain">
+<span class="logic-node trigger">Agent唤起</span><span class="logic-arrow">→</span>
+<span class="logic-node path">Context Enrichment</span><span class="logic-arrow">→</span>
+<span class="logic-node path">System Prompt</span><span class="logic-arrow">→</span>
+<span class="logic-node impact">LLM Call (含Provider容灾)</span><span class="logic-arrow">→</span>
+<span class="logic-node path">Tool Execution</span><span class="logic-arrow">→</span>
+<span class="logic-node path">History Update</span><span class="logic-arrow">→</span>
+<span class="logic-node conclusion">Loop 闭环</span>
+</div>
+</div>
+
+<!-- 安全设计 -->
+<div class="card" style="border-left: 4px solid var(--success);">
+<h3 style="color: var(--success);">🛡️ Defense-in-Depth 安全设计（六大防护层）</h3>
+
+<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 16px 0;">
+<div class="card" style="margin:0; padding:14px;">
+<h4 style="color:var(--primary-light); font-size:13px;">L1 · 网络层</h4>
+<p style="font-size:12px; color:var(--text-secondary);">默认仅绑定 <code>127.0.0.1</code>，不对外暴露</p>
+</div>
+<div class="card" style="margin:0; padding:14px;">
+<h4 style="color:var(--primary-light); font-size:13px;">L2 · 认证层</h4>
+<p style="font-size:12px; color:var(--text-secondary);">一次性配对码 + Bearer Token + 用户白名单</p>
+</div>
+<div class="card" style="margin:0; padding:14px;">
+<h4 style="color:var(--primary-light); font-size:13px;">L3 · 授权层</h4>
+<p style="font-size:12px; color:var(--text-secondary);">自治级别、workspace_only 模式、禁止路径、允许命令列表</p>
+</div>
+<div class="card" style="margin:0; padding:14px;">
+<h4 style="color:var(--primary-light); font-size:13px;">L4 · 执行层</h4>
+<p style="font-size:12px; color:var(--text-secondary);">Native / Docker 隔离运行时 + WASM 插件沙箱(Extism)</p>
+</div>
+<div class="card" style="margin:0; padding:14px;">
+<h4 style="color:var(--primary-light); font-size:13px;">L5 · 数据层</h4>
+<p style="font-size:12px; color:var(--text-secondary);">SecretStore、敏感信息擦除、Token Hash 存储</p>
+</div>
+<div class="card" style="margin:0; padding:14px;">
+<h4 style="color:var(--primary-light); font-size:13px;">L6 · 编译时</h4>
+<p style="font-size:12px; color:var(--text-secondary);">Rust 所有权模型从语言层面消除缓冲区溢出、use-after-free 等漏洞</p>
+</div>
+</div>
+
+<div class="card" style="border-left: 3px solid var(--danger); margin-top: 12px;">
+<h4 style="color: var(--danger);">⚠️ 背景：OpenClaw 安全危机</h4>
+<p style="font-size:13px; color: var(--text-secondary);">
+OpenClaw 在 2026 年披露了两个关键 CVE——<strong>CVE-2026-25253（远程代码执行）</strong>和 <strong>CVE-2026-26327（认证绕过）</strong>。这直接推动了行业向 ZeroClaw 的编译时安全模型靠拢，也是高校/券商等核心场景全面转向国产替代的关键催化剂。
+</p>
+</div>
+</div>
+
+<!-- 在生态中的位置 -->
+<div class="card">
+<h3>📊 在 Claw 生态中的生态位</h3>
+
+<div style="background: var(--bg-dark); border-radius: var(--radius); padding: 24px; margin: 16px 0; overflow-x: auto;">
+<pre style="font-family: 'SF Mono', 'Fira Code', monospace; font-size: 12px; line-height: 1.8; color: var(--text-secondary);">
+                    <span style="color: #60a5fa;">Claw 生态金字塔</span>
+         ┌─────────────────────────────────────────────┐
+         │  <span style="color: #fcd34d;">企业级管控平台</span>                                │
+         │  阿里悟空 / 腾讯ClawPro / Anthropic Cowork   │  ← 付费/私有化
+         ├─────────────────────────────────────────────┤
+         │  <span style="color: #93c5fd;">个人AI助理产品</span>                                │
+         │  OpenClaw / QClaw / CoPaw / KimiClaw        │  ← 功能丰富/开箱即用
+         ├─────────────────────────────────────────────┤
+         │  <span style="color: #6ee7b7;">安全容器化部署</span>                                │
+         │  NanoClaw (Docker) / IronClaw (WASM+TEE)    │  ← 隔离优先
+         ├─────────────────────────────────────────────┤
+         │  <span style="color: #f472b6; font-weight: bold;">★ ZeroClaw — 运行时基础设施</span>                    │  ← 性能/安全/边缘
+         │  Rust原生、&lt;4MB内存、&lt;10ms启动、硬件跨界      │
+         ├─────────────────────────────────────────────┤
+         │  <span style="color: #c4b5fd;">极轻量/IoT嵌入</span>                                │
+         │  PicoClaw (Rust/C) / cl0w (本地LLM+Telegram) │  ← 低功耗设备
+         └─────────────────────────────────────────────┘
+</pre>
+</div>
+
+<table>
+<tr><th>层级竞品</th><th>语言</th><th>定位</th><th>与ZeroClaw差异</th></tr>
+<tr>
+  <td><strong>OpenClaw</strong></td>
+  <td>TypeScript (Node.js)</td>
+  <td>个人AI助理产品</td>
+  <td>功能丰富但资源重、安全弱；ZeroClaw是它的"性能安全升级版"</td>
+</tr>
+<tr>
+  <td><strong>NanoClaw</strong></td>
+  <td>TypeScript (~700 LOC)</td>
+  <td>容器优先安全部署</td>
+  <td>靠Docker隔离保障安全；ZeroClaw靠Rust编译时保证，无容器开销</td>
+</tr>
+<tr>
+  <td><strong>IronClaw</strong></td>
+  <td>Rust</td>
+  <td>WASM沙箱 + TEE</td>
+  <td>最接近的竞品；ZeroClaw更侧重通用Agent Runtime，IronClaw更侧重可信执行环境</td>
+</tr>
+<tr>
+  <td><strong>Nanobot</strong></td>
+  <td>Python (~4000 LOC)</td>
+  <td>极简MCP命令行工具</td>
+  <td>理念相似（Unix哲学），但Python运行时不如Rust极致</td>
+</tr>
+<tr>
+  <td><strong>PicoClaw</strong></td>
+  <td>Rust/C</td>
+  <td>边缘/IoT (&lt;10MB RAM)</td>
+  <td>更轻量但功能更受限；ZeroClaw在功能完整性和轻量之间取平衡</td>
+</tr>
+</table>
+</div>
+
+<!-- 竞品维度评分 -->
+<div class="card">
+<h3>📈 ZeroClaw 竞争力评分</h3>
+<table>
+<tr><th>评价维度</th><th>评分</th><th>说明</th><th>对比OpenClaw</th></tr>
+<tr>
+  <td>技术先进性</td>
+  <td><span style="color:#6ee7b7; font-weight:700;">★★★★★</span></td>
+  <td>Rust原生 + Trait架构 + 单二进制零依赖，技术壁垒最高</td>
+  <td><span class="badge-r badge-green">碾压级优势</span></td>
+</tr>
+<tr>
+  <td>性能与资源效率</td>
+  <td><span style="color:#6ee7b7; font-weight:700;">★★★★★</span></td>
+  <td>内存节省99%、启动快100-10000倍、可在$10硬件上运行</td>
+  <td><span class="badge-r badge-green">碾压级优势</span></td>
+</tr>
+<tr>
+  <td>安全性</td>
+  <td><span style="color:#6ee7b7; font-weight:700;">★★★★★</span></td>
+  <td>编译时安全 + 六层Defense-in-Depth，无已知CVE</td>
+  <td><span class="badge-r badge-green">显著优势</span></td>
+</tr>
+<tr>
+  <td>硬件跨界能力</td>
+  <td><span style="color:#6ee7b7; font-weight:700;">★★★★★</span></td>
+  <td>GPIO/I2C/SPI/USB，可控制物理设备；OpenClaw完全不具备</td>
+  <td><span class="badge-r badge-green">独占优势</span></td>
+</tr>
+<tr>
+  <td>多Provider/Channel</td>
+  <td><span style="color:#6ee7b7; font-weight:700;">★★★★☆</span></td>
+  <td>25+ Provider + 20+ Channel，且带Provider容灾层</td>
+  <td><span class="badge-r badge-blue">旗鼓相当</span></td>
+</tr>
+<tr>
+  <td>生态丰富度</td>
+  <td><span style="color:#fcd34d; font-weight:700;">★★★☆☆</span></td>
+  <td>远不如 OpenClaw 的 ClawHub 5000+ 技能生态</td>
+  <td><span class="badge-r badge-red">明显劣势</span></td>
+</tr>
+<tr>
+  <td>易用性/上手门槛</td>
+  <td><span style="color:#fca5a5; font-weight:700;">★★☆☆☆</span></td>
+  <td>面向开发者，无GUI，需要Rust工具链或直接使用预编译二进制</td>
+  <td><span class="badge-r badge-red">明显劣势</span></td>
+</tr>
+<tr>
+  <td>商业化程度</td>
+  <td><span style="color:#fca5a5; font-weight:700;">★☆☆☆☆</span></td>
+  <td>纯社区驱动开源项目，无商业支持/企业版/付费服务</td>
+  <td><span class="badge-r badge-red">明显劣势</span></td>
+</tr>
+<tr>
+  <td>增长潜力</td>
+  <td><span style="color:#6ee7b7; font-weight:700;">★★★★☆</span></td>
+  <td>边缘AI Agent + 安全合规双风口 + WASM里程碑（浏览器端Agent）</td>
+  <td><span class="badge-r badge-green">上位替代潜力</span></td>
+</tr>
+</table>
+</div>
+
+<!-- 适用场景 -->
+<div class="card">
+<h3>🎯 适用场景矩阵</h3>
+<table>
+<tr><th>场景</th><th>推荐度</th><th>理由</th></tr>
+<tr>
+  <td>树莓派/低功耗边缘设备部署</td>
+  <td><span class="badge-r badge-green">★★★★★ 首选</span></td>
+  <td>&lt;4MB内存、&lt;10ms启动，OpenClaw无法胜任</td>
+</tr>
+<tr>
+  <td>安全敏感场景（政企/金融/高校）</td>
+  <td><span class="badge-r badge-green">★★★★★ 首选</span></td>
+  <td>Rust编译时安全+六层防御，OpenClaw已被部分禁用</td>
+</tr>
+<tr>
+  <td>Agent即基础设施（7x24守护进程）</td>
+  <td><span class="badge-r badge-green">★★★★★ 首选</span></td>
+  <td>Daemon模式设计，非脚本式运行</td>
+</tr>
+<tr>
+  <td>硬件控制（IoT/机器人/工控）</td>
+  <td><span class="badge-r badge-green">★★★★★ 独占</span></td>
+  <td>GPIO/I2C/SPI/USB原生支持，竞品无此能力</td>
+</tr>
+<tr>
+  <td>跨平台/跨架构部署</td>
+  <td><span class="badge-r badge-green">★★★★★ 首选</span></td>
+  <td>ARM/x86/RISC-V全支持，Android版已有社区实现</td>
+</tr>
+<tr>
+  <td>普通用户"开箱即用"</td>
+  <td><span class="badge-r badge-red">★★☆☆☆ 不推荐</span></td>
+  <td>无GUI、配置门槛高，推荐用QClaw或CountBot</td>
+</tr>
+<tr>
+  <td>丰富Skill生态需求</td>
+  <td><span class="badge-r badge-yellow">★★★☆☆ 折中</span></td>
+  <td>Skill少但可通过MCP/WASM扩展，开发者可自建</td>
+</tr>
+</table>
+</div>
+
+<!-- 战略意义 -->
+<div class="card" style="border: 1px solid rgba(244, 114, 182, 0.4); background: rgba(244, 114, 182, 0.03);">
+<h3 style="color: #f472b6;">🔮 战略评估</h3>
+
+<div class="logic-chain">
+<span class="logic-node trigger">OpenClaw安全危机</span><span class="logic-arrow">→</span>
+<span class="logic-node path">国产替代需求爆发</span><span class="logic-arrow">→</span>
+<span class="logic-node path">ZeroClaw Rust编译时安全</span><span class="logic-arrow">→</span>
+<span class="logic-node impact">政企/高校/边缘场景渗透</span><span class="logic-arrow">→</span>
+<span class="logic-node conclusion">基础设施层事实标准候选</span>
+</div>
+
+<div style="display:grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px;">
+<div>
+<h4 style="color: var(--success); font-size:13px;">✅ 有利因素</h4>
+<ul style="font-size:13px; color: var(--text-secondary);">
+<li>OpenClaw 258个漏洞（12超危）是ZeroClaw最大的"被动推广"</li>
+<li>Rust性能优势在边缘场景是<strong>不可逾越的技术护城河</strong></li>
+<li>Gartner预测边缘AI将是2027年后主流部署方式</li>
+<li>MIT/Apache 2.0双许可消除了企业采用的法律障碍</li>
+<li>WASM插件系统为未来浏览器端Agent打开想象空间</li>
+</ul>
+</div>
+<div>
+<h4 style="color: var(--danger); font-size:13px;">⚠️ 不利因素</h4>
+<ul style="font-size:13px; color: var(--text-secondary);">
+<li><strong>纯社区驱动，无商业实体</strong>——长期持续性存疑</li>
+<li>Skill生态远不如OpenClaw，用户迁移成本高</li>
+<li>冒充仓库（openagen/zeroclaw）造成品牌混淆</li>
+<li>大厂（腾讯/阿里）的企业级平台具备向下挤压能力</li>
+<li>如果OpenClaw用Rust重写核心模块，差异化将大幅收窄</li>
+</ul>
+</div>
+</div>
+
+<div class="card" style="margin-top:12px; background: rgba(244,114,182,0.05);">
+<h4 style="color: #f472b6; font-size:13px;">核心结论</h4>
+<p style="font-size:14px;">
+<strong>ZeroClaw 是 Claw 生态中唯一真正具备"技术路线替代"潜力的开源项目。</strong>它不与腾讯ClawPro或阿里悟空在企业级平台层面直接竞争，而是解决 OpenClaw 两个致命短板——<strong>安全漏洞和资源消耗</strong>。当高校、券商、政企因安全原因禁用 OpenClaw 时，ZeroClaw 的 Rust 编译时安全 + 极低资源占用，恰好卡位<strong>国产替代 × 边缘部署</strong>的交叉需求。其长期命运取决于：① 能否建立商业实体或进入大厂生态；② OpenClaw 是否会用 Rust 重写核心模块以消除差异化；③ WASM 路线能否打开浏览器端 Agent 的新市场。
+</p>
+</div>
+</div>
+</section>
+
+<!-- ==================== 4. 多维度能力矩阵 ==================== -->
+<section class="section">
+<h2 class="section-title"><span class="icon">W</span> 多维度能力矩阵评分</h2>
+
+<table>
+<tr>
+  <th>能力维度</th>
+  <th>腾讯<br>ClawPro</th>
+  <th>阿里<br>悟空</th>
+  <th>字节<br>ArkClaw</th>
+  <th>智谱<br>AutoClaw</th>
+  <th style="color:#f472b6;">ZeroClaw<br><small>开源Rust</small></th>
+  <th>Anthropic<br>Cowork</th>
+  <th>OpenAI<br>Codex</th>
+</tr>
+<tr>
+  <td>模型能力</td>
+  <td class="matrix-cell mid">★★★★</td>
+  <td class="matrix-cell mid">★★★★</td>
+  <td class="matrix-cell mid">★★★★</td>
+  <td class="matrix-cell mid">★★★★</td>
+  <td class="matrix-cell mid">★★★★</td>
+  <td class="matrix-cell high">★★★★★</td>
+  <td class="matrix-cell high">★★★★★</td>
+</tr>
+<tr>
+  <td>企业安全合规</td>
+  <td class="matrix-cell high">★★★★★</td>
+  <td class="matrix-cell high">★★★★★</td>
+  <td class="matrix-cell mid">★★★</td>
+  <td class="matrix-cell mid">★★★★</td>
+  <td class="matrix-cell high" style="color:#6ee7b7;">★★★★★</td>
+  <td class="matrix-cell high">★★★★★</td>
+  <td class="matrix-cell mid">★★★★</td>
+</tr>
+<tr>
+  <td>生态丰富度</td>
+  <td class="matrix-cell high">★★★★★</td>
+  <td class="matrix-cell high">★★★★★</td>
+  <td class="matrix-cell mid">★★★★</td>
+  <td class="matrix-cell low">★★★</td>
+  <td class="matrix-cell low" style="color:#fca5a5;">★★★</td>
+  <td class="matrix-cell mid">★★★★</td>
+  <td class="matrix-cell mid">★★★★</td>
+</tr>
+<tr>
+  <td>部署灵活性</td>
+  <td class="matrix-cell mid">★★★★</td>
+  <td class="matrix-cell high">★★★★★</td>
+  <td class="matrix-cell high">★★★★★</td>
+  <td class="matrix-cell mid">★★★</td>
+  <td class="matrix-cell high" style="color:#6ee7b7;">★★★★★</td>
+  <td class="matrix-cell mid">★★★</td>
+  <td class="matrix-cell low">★★</td>
+</tr>
+<tr>
+  <td>多Agent协同</td>
+  <td class="matrix-cell mid">★★★★</td>
+  <td class="matrix-cell high">★★★★★</td>
+  <td class="matrix-cell mid">★★★</td>
+  <td class="matrix-cell low">★★</td>
+  <td class="matrix-cell low">★★</td>
+  <td class="matrix-cell high">★★★★★</td>
+  <td class="matrix-cell mid">★★★★</td>
+</tr>
+<tr>
+  <td>成本可控性</td>
+  <td class="matrix-cell high">★★★★★</td>
+  <td class="matrix-cell high">★★★★★</td>
+  <td class="matrix-cell mid">★★★★</td>
+  <td class="matrix-cell mid">★★★</td>
+  <td class="matrix-cell high" style="color:#6ee7b7;">★★★★★</td>
+  <td class="matrix-cell mid">★★★</td>
+  <td class="matrix-cell mid">★★★</td>
+</tr>
+<tr>
+  <td>开源/开放度</td>
+  <td class="matrix-cell mid">★★★</td>
+  <td class="matrix-cell mid">★★★★</td>
+  <td class="matrix-cell mid">★★★</td>
+  <td class="matrix-cell mid">★★★</td>
+  <td class="matrix-cell high" style="color:#6ee7b7;">★★★★★</td>
+  <td class="matrix-cell low">★★</td>
+  <td class="matrix-cell low">★</td>
+</tr>
+<tr>
+  <td>全球化能力</td>
+  <td class="matrix-cell low">★★</td>
+  <td class="matrix-cell mid">★★★</td>
+  <td class="matrix-cell low">★★</td>
+  <td class="matrix-cell low">★</td>
+  <td class="matrix-cell mid">★★★★</td>
+  <td class="matrix-cell high">★★★★★</td>
+  <td class="matrix-cell high">★★★★★</td>
+</tr>
+<tr style="background: rgba(26,86,219,0.1);">
+  <td><strong>综合评分</strong></td>
+  <td class="matrix-cell"><strong>4.1/5</strong></td>
+  <td class="matrix-cell"><strong>4.3/5</strong></td>
+  <td class="matrix-cell"><strong>3.5/5</strong></td>
+  <td class="matrix-cell"><strong>3.1/5</strong></td>
+  <td class="matrix-cell" style="color:#f472b6;"><strong>3.8/5</strong></td>
+  <td class="matrix-cell"><strong>4.1/5</strong></td>
+  <td class="matrix-cell"><strong>3.6/5</strong></td>
+</tr>
+</table>
+
+<p style="color: var(--text-secondary); font-size: 13px; margin-top: 8px;">
+注：评分基于公开信息及行业分析，企业级安全合规在政企场景中具有一票否决权重。
+</p>
+</section>
+
+<!-- ==================== 5. 定价对比 ==================== -->
+<section class="section">
+<h2 class="section-title"><span class="icon">$</span> 定价体系对比</h2>
+
+<table>
+<tr><th>厂商</th><th>产品</th><th>免费版</th><th>个人/专业版</th><th>企业版</th><th>专有云/私有化</th></tr>
+<tr>
+  <td rowspan="3"><strong>腾讯</strong></td>
+  <td>QClaw</td><td>✅ 免费</td><td>-</td><td>-</td><td>-</td>
+</tr>
+<tr>
+  <td>WorkBuddy</td><td>✅ 免费</td><td>¥7.9 ~ ¥58/月</td><td>¥198/人/月</td><td>¥316/人/月</td>
+</tr>
+<tr>
+  <td>ClawPro ADP</td><td>✅ 免费</td><td>¥79 ~ ¥188/月</td><td>¥4,880/月</td><td>-</td>
+</tr>
+<tr>
+  <td rowspan="2"><strong>阿里</strong></td>
+  <td>CoPaw</td><td>✅ 开源免费</td><td>-</td><td>-</td><td>-</td>
+</tr>
+<tr>
+  <td>悟空 Wukong</td><td>-</td><td colspan="3">定价未公布（2026年3月Beta）</td>
+</tr>
+<tr><td><strong>字节</strong></td><td>ArkClaw</td><td>✅ 基础免费</td><td colspan="3">按Token/调用量计费（具体未公开）</td></tr>
+<tr><td><strong>智谱</strong></td><td>AutoClaw</td><td>-</td><td colspan="3">积分制半付费（价格未公开）</td></tr>
+<tr>
+  <td rowspan="2"><strong>Anthropic</strong></td>
+  <td>Claude Cowork</td><td>-</td><td>$200/月(Max)</td><td>按席位定制</td><td>企业定制</td>
+</tr>
+<tr>
+  <td>Claude Code</td><td>-</td><td>包含在Max中</td><td>按席位定制</td><td>企业定制</td>
+</tr>
+<tr><td><strong>OpenAI</strong></td><td>Codex</td><td>✅ 有限免费</td><td>$20 ~ $200/月</td><td>按席位定制</td><td>企业定制</td></tr>
+</table>
+
+<div class="card" style="border-left: 3px solid var(--danger); margin-top: 16px;">
+<h3 style="color: var(--danger);">⚠️ 关键变化</h3>
+<p style="font-size:14px;"><strong>腾讯WorkBuddy企业版将于2026年5月15日涨价154%</strong>（¥78→¥198/人/月），专有云版涨价100%（¥158→¥316/人/月）。这反映了企业级Agent产品的价值重定价趋势，但也可能为竞品（尤其是阿里悟空）提供定价优势窗口。</p>
+</div>
+</section>
+
+<!-- ==================== 6. SWOT分析 ==================== -->
+<section class="section">
+<h2 class="section-title"><span class="icon">A</span> Claw生态 SWOT 分析</h2>
+
+<div class="swot-grid">
+<div class="swot-box s">
+<h4>✅ 优势 (Strengths)</h4>
+<ul>
+  <li>全球最强开源Agent生态，GitHub 30万星，社区活跃度无可匹敌</li>
+  <li>Skill/插件生态极丰富（ClawHub 5000+技能）</li>
+  <li>跨平台能力（Code Agent + Computer Use + Browser Use三位一体）</li>
+  <li>大厂集体押注，腾讯/阿里/字节/智谱均基于OpenClaw构建</li>
+  <li>Token消耗量占OpenRouter 95%，已成事实标准</li>
+</ul>
+</div>
+
+<div class="swot-box w">
+<h4>⚠️ 劣势 (Weaknesses)</h4>
+<ul>
+  <li>安全漏洞严重：258个漏洞含12个超危、默认公网暴露</li>
+  <li>权限过高（类似给LLM sudo权限），企业级场景风险大</li>
+  <li>对国内应用原生适配有限</li>
+  <li>多模态稳定性待提升</li>
+  <li>长期记忆/上下文管理不足，API Token消耗快</li>
+  <li>开源版无企业级管控、审计、合规能力</li>
+</ul>
+</div>
+
+<div class="swot-box o">
+<h4>📈 机会 (Opportunities)</h4>
+<ul>
+  <li>2026年企业AI Agent部署率预计达40%，市场空间巨大</li>
+  <li>国产替代需求强烈（高校/券商已禁用原版OpenClaw）</li>
+  <li>"禁虾潮"为国产Claw厂商创造窗口期</li>
+  <li>企业从"养虾"到"用虾"的需求转化加速</li>
+  <li>Token经济带动国产大模型消耗（阶跃星辰、MiniMax等受益）</li>
+  <li>Gartner预测>70%企业将在2027年前使用AI Agent管理平台</li>
+</ul>
+</div>
+
+<div class="swot-box t">
+<h4>🔴 威胁 (Threats)</h4>
+<ul>
+  <li>大模型厂商持续"Agent化"，挤压独立Agent创业空间</li>
+  <li>国际巨头(Anthropic/OpenAI)在高端企业市场形成品牌+合规壁垒</li>
+  <li>泡沫风险：MiniMax PS 48倍，行业PS 25-40倍 vs 合理8-15倍</li>
+  <li>1Password等披露恶意软件利用OpenClaw风险，信任危机</li>
+  <li>竞争白热化："千虾争霸"后大量玩家将被淘汰</li>
+  <li>地缘政治：Meta收购Manus被中国以"国家安全"拦下</li>
+  <li>企业三堵墙：认知墙+数据墙+生态墙，实际落地率仅25%</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- ==================== 7. 技术架构对比 ==================== -->
+<section class="section">
+<h2 class="section-title"><span class="icon">D</span> 技术架构关键差异</h2>
+
+<table>
+<tr><th>技术维度</th><th>OpenClaw (开源)</th><th>腾讯 ClawPro</th><th>阿里 悟空</th><th>Anthropic Cowork</th></tr>
+<tr>
+  <td>记忆系统</td><td>弱，上下文管理不足</td><td>云端记忆(Agent Memory)跨设备</td><td>四层记忆(对话/每日/长期/档案)</td><td>较强，长对话上下文</td>
+</tr>
+<tr>
+  <td>安全沙箱</td><td>❌ 无（危险）</td><td>四层纵深安全防护</td><td>专属安全沙箱+全链路审计</td><td>MCP技能沙箱隔离</td>
+</tr>
+<tr>
+  <td>权限模型</td><td>开放级（sudo级）</td><td>三级Token配额</td><td>企业级身份验证+权限控制</td><td>每次操作需用户授权</td>
+</tr>
+<tr>
+  <td>多Agent协同</td><td>有限</td><td>支持多实例</td><td>单一界面协调多Agent</td><td>11款专业插件协同</td>
+</tr>
+<tr>
+  <td>部署方式</td><td>仅本地</td><td>云端+专有云</td><td>本地+独立桌面+钉钉内置</td><td>云端</td>
+</tr>
+<tr>
+  <td>国产模型适配</td><td>需手动配置</td><td>混元/DeepSeek/GLM等内置</td><td>通义+12+国产模型</td><td>仅Claude模型</td>
+</tr>
+</table>
+</section>
+
+<!-- ==================== 8. 核心推荐逻辑 ==================== -->
+<section class="section">
+<h2 class="section-title"><span class="icon">⭐</span> 核心投资/战略推荐逻辑</h2>
+
+<!-- 推荐1 -->
+<div class="rec-card rank-1">
+<div class="rank-badge">Z</div>
+<h3>推荐1：企业级Agent平台 — 阿里「悟空」+ 腾讯ClawPro</h3>
+<div class="stocks">代表标的：阿里巴巴(9988.HK/BABA)、腾讯(0700.HK)</div>
+<div class="stars">综合评分：★★★★★</div>
+
+<div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin: 16px 0;">
+<div class="card" style="margin:0;">
+<h4 style="color:var(--success)">✅ 核心投资论点</h4>
+<ul style="font-size:13px; color:var(--text-secondary);">
+<li><strong>2000万+企业组织</strong>是悟空的基础盘，转化率每提升1%即20万付费组织</li>
+<li>阿里CEO吴泳铭亲自挂帅ATH事业群，战略优先级最高</li>
+<li>淘宝/支付宝/1688等B端Skill接入，形成<strong>不可替代的商业闭环</strong></li>
+<li>腾讯微信10亿+入口为ClawPro提供<strong>无与伦比的C端触达</strong></li>
+</ul>
+</div>
+<div class="card" style="margin:0;">
+<h4 style="color:var(--warning)">⚠️ 风险因素</h4>
+<ul style="font-size:13px; color:var(--text-secondary);">
+<li>悟空2026年3月才Beta，商业化节奏不确定</li>
+<li>腾讯WorkBuddy涨价154%可能引发客户流失</li>
+<li>行业泡沫估值回调风险（PS 25-40x vs 合理8-15x）</li>
+</ul>
+</div>
+<div class="card" style="margin:0;">
+<h4 style="color:var(--primary-light)">T 关键指标</h4>
+<table style="font-size:12px;">
+<tr><td>企业付费转化率</td><td>目标>5%</td></tr>
+<tr><td>ARPU</td><td>¥200-500/人/月</td></tr>
+<tr><td>TAM(中国)</td><td>~3000万企业</td></tr>
+<tr><td>上市催化剂</td><td>悟空正式商用定价</td></tr>
+</table>
+</div>
+</div>
+
+<div class="logic-chain">
+<span class="logic-node trigger">钉钉2000万组织</span><span class="logic-arrow">→</span>
+<span class="logic-node path">悟空企业级信任</span><span class="logic-arrow">→</span>
+<span class="logic-node path">阿里商业Skill接入</span><span class="logic-arrow">→</span>
+<span class="logic-node impact">企业付费转化</span><span class="logic-arrow">→</span>
+<span class="logic-node conclusion">中国B端AI Agent第一平台</span>
+</div>
+</div>
+
+<!-- 推荐2 -->
+<div class="rec-card rank-2">
+<div class="rank-badge">[</div>
+<h3>推荐2：开源替代 + 安全加固 — CoPaw + 安全方案商</h3>
+<div class="stocks">代表方向：阿里CoPaw(开源)、安全审计/沙箱方案商</div>
+<div class="stars">综合评分：★★★★</div>
+
+<div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin: 16px 0;">
+<div class="card" style="margin:0;">
+<h4 style="color:var(--success)">✅ 核心投资论点</h4>
+<ul style="font-size:13px; color:var(--text-secondary);">
+<li>OpenClaw<strong>258个漏洞+12个超危</strong>创造了巨大的安全加固需求</li>
+<li>国安部"龙虾安全养殖手册"+高校/券商禁用=国产替代<strong>政策强驱动</strong></li>
+<li>CoPaw的<strong>四层记忆系统</strong>业界领先，Apache 2.0开源无版权风险</li>
+<li>安全沙箱/审计/合规是<strong>企业级刚需</strong>，受益确定性高</li>
+</ul>
+</div>
+<div class="card" style="margin:0;">
+<h4 style="color:var(--warning)">⚠️ 风险因素</h4>
+<ul style="font-size:13px; color:var(--text-secondary);">
+<li>CoPaw配置复杂、审计日志不完善，企业化需要额外投入</li>
+<li>安全方案市场碎片化，缺少统一标准</li>
+<li>开源模式变现路径不清晰</li>
+</ul>
+</div>
+<div class="card" style="margin:0;">
+<h4 style="color:var(--primary-light)">T 关键指标</h4>
+<table style="font-size:12px;">
+<tr><td>OpenClaw漏洞数</td><td>258个(12超危)</td></tr>
+<tr><td>全球企业Agent部署率</td><td>67%(财富500)</td></tr>
+<tr><td>安全合规投入占比</td><td>预计AI预算15-20%</td></tr>
+</table>
+</div>
+</div>
+
+<div class="logic-chain">
+<span class="logic-node trigger">OpenClaw安全危机</span><span class="logic-arrow">→</span>
+<span class="logic-node path">国产替代需求</span><span class="logic-arrow">→</span>
+<span class="logic-node path">CoPaw+安全方案</span><span class="logic-arrow">→</span>
+<span class="logic-node impact">政企/券商/高校市场</span><span class="logic-arrow">→</span>
+<span class="logic-node conclusion">安全合规赛道确定性最高</span>
+</div>
+</div>
+
+<!-- 推荐3 -->
+<div class="rec-card rank-3">
+<div class="rank-badge">\</div>
+<h3>推荐3：垂直行业Agent方案商 — OPT十大行业生态</h3>
+<div class="stocks">代表方向：财税(慧算账)、金融(Wind)、家政(轻喜到家)、医药CSR等</div>
+<div class="stars">综合评分：★★★☆</div>
+
+<div style="display:grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0;">
+<div class="card" style="margin:0;">
+<h4 style="color:var(--success)">✅ 核心投资论点</h4>
+<ul style="font-size:13px; color:var(--text-secondary);">
+<li>垂直行业落地已验证：慧算账500会计<strong>提效50%</strong>，Wind行情查询<strong>从30分钟缩至3分钟</strong></li>
+<li>阿里悟空OPT十大行业方案提供标准化参考架构</li>
+<li>行业Know-How + Agent能力 = <strong>极深的护城河</strong></li>
+<li>RaaS(Result as a Service)模式兴起，企业按结果付费</li>
+</ul>
+</div>
+<div class="card" style="margin:0;">
+<h4 style="color:var(--warning)">⚠️ 风险因素</h4>
+<ul style="font-size:13px; color:var(--text-secondary);">
+<li>每个垂直市场规模有限</li>
+<li>大厂平台可能向下挤压</li>
+<li>标准化 vs 定制化的平衡难度大</li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- 推荐优先级对比表 -->
+<h3 style="margin-top: 28px;">推荐优先级对比</h3>
+<table>
+<tr><th>维度</th><th>Z 阿里悟空+腾讯ClawPro</th><th>[ CoPaw+安全方案</th><th>\ 垂直行业Agent</th></tr>
+<tr><td>政策确定性</td><td><span class="badge-r badge-green">★★★★★ 国产替代+企业数字化</span></td><td><span class="badge-r badge-green">★★★★★ 安全合规刚需</span></td><td><span class="badge-r badge-blue">★★★★ 产业数字化</span></td></tr>
+<tr><td>产业验证</td><td><span class="badge-r badge-green">★★★★★ 钉钉2000万+微信10亿</span></td><td><span class="badge-r badge-yellow">★★★★ 安全需求已验证</span></td><td><span class="badge-r badge-green">★★★★★ 多行业已落地</span></td></tr>
+<tr><td>资金共振</td><td><span class="badge-r badge-green">★★★★★ 大厂核心战略</span></td><td><span class="badge-r badge-yellow">★★★☆ 碎片化</span></td><td><span class="badge-r badge-blue">★★★★ VC关注</span></td></tr>
+<tr><td>估值安全</td><td><span class="badge-r badge-yellow">★★★ 腾讯涨价/阿里待定价</span></td><td><span class="badge-r badge-green">★★★★★ 开源+方案模式</span></td><td><span class="badge-r badge-blue">★★★★ 视行业而定</span></td></tr>
+<tr><td>风险收益比</td><td><span class="badge-r badge-green">★★★★★ 确定性最高</span></td><td><span class="badge-r badge-green">★★★★★ 防御性最强</span></td><td><span class="badge-r badge-yellow">★★★★ 高风险高回报</span></td></tr>
+</table>
+</section>
+
+<!-- ==================== 9. 风险提示 ==================== -->
+<section class="section">
+<h2 class="section-title"><span class="icon">⚠</span> 风险提示</h2>
+
+<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+
+<div class="card" style="border-left: 3px solid var(--danger);">
+<h3 style="color: var(--danger);">🔴 安全合规风险（高）</h3>
+<ul style="font-size:13px; color:var(--text-secondary); margin-left: 16px;">
+<li>OpenClaw 258个漏洞含12个超危</li>
+<li>全球超2万个实例存在安全隐患</li>
+<li>每天新增Skill模块2.1万个，含恶意插件</li>
+<li>高校/券商已禁用原版</li>
+<li><strong>应对：</strong>选择通过工信部认证的企业版产品</li>
+</ul>
+<p style="font-size:11px; color:var(--text-secondary); margin-top: 8px;">来源：<a href="https://www.cics-cert.org.cn" target="_blank">国家工业信息安全发展研究中心</a></p>
+</div>
+
+<div class="card" style="border-left: 3px solid var(--danger);">
+<h3 style="color: var(--danger);">🔴 估值泡沫风险（高）</h3>
+<ul style="font-size:13px; color:var(--text-secondary); margin-left: 16px;">
+<li>行业PS 25-40倍 vs 机构合理区间8-15倍</li>
+<li>MiniMax PS 48倍、市值3826亿港元</li>
+<li>天使轮无收入项目估值可达3000万美元</li>
+<li>朱啸虎："90%的Agent会被大模型吃掉"</li>
+<li><strong>应对：</strong>关注有实际收入验证的标的</li>
+</ul>
+<p style="font-size:11px; color:var(--text-secondary); margin-top: 8px;">来源：<a href="https://www.36kr.com/p/3681452218461832" target="_blank">36氪</a></p>
+</div>
+
+<div class="card" style="border-left: 3px solid var(--warning);">
+<h3 style="color: var(--warning);">🟡 竞争淘汰风险（中高）</h3>
+<ul style="font-size:13px; color:var(--text-secondary); margin-left: 16px;">
+<li>4827家创业公司中仅1243家获融资</li>
+<li>"千虾争霸"后预计每生态位仅存活3-5家</li>
+<li>大模型厂商持续"Agent化"挤压创业空间</li>
+<li>腾讯WorkBuddy涨价可能加速行业洗牌</li>
+<li><strong>应对：</strong>选择有生态壁垒的平台型标的</li>
+</ul>
+</div>
+
+<div class="card" style="border-left: 3px solid var(--warning);">
+<h3 style="color: var(--warning);">🟡 企业落地三堵墙（中高）</h3>
+<ul style="font-size:13px; color:var(--text-secondary); margin-left: 16px;">
+<li><strong>认知墙：</strong>85%企业计划定制，仅25%试点上线</li>
+<li><strong>数据墙：</strong>平均企业957个应用，连接率仅27%</li>
+<li><strong>生态墙：</strong>AI非纯IT部门事务，需全局协同</li>
+<li><strong>应对：</strong>选择有行业Know-How的落地服务商</li>
+</ul>
+<p style="font-size:11px; color:var(--text-secondary); margin-top: 8px;">来源：<a href="https://www.36kr.com/p/3710999017517828" target="_blank">36氪</a></p>
+</div>
+
+<div class="card" style="border-left: 3px solid var(--danger);">
+<h3 style="color: var(--danger);">🔴 地缘政治风险（高）</h3>
+<ul style="font-size:13px; color:var(--text-secondary); margin-left: 16px;">
+<li>Meta 20亿美元收购Manus被中国拦下</li>
+<li>美国MATCH法案可能影响AI技术流动</li>
+<li>AI Agent成为地缘政治新筹码</li>
+<li>国产替代政策可能影响技术选型自由度</li>
+<li><strong>应对：</strong>关注国产自主可控标的</li>
+</ul>
+</div>
+
+<div class="card" style="border-left: 3px solid var(--warning);">
+<h3 style="color: var(--warning);">🟡 技术迭代风险（中）</h3>
+<ul style="font-size:13px; color:var(--text-secondary); margin-left: 16px;">
+<li>基础模型快速演进可能改变Agent架构</li>
+<li>MCP协议/A2A协议标准化仍在进行</li>
+<li>Token成本下降可能改变商业模型</li>
+<li>多模态Agent能力快速提升</li>
+<li><strong>应对：</strong>关注模型无关的Agent平台</li>
+</ul>
+</div>
+
+</div>
+</section>
+
+<!-- ==================== 10. 战略建议 ==================== -->
+<section class="section">
+<h2 class="section-title"><span class="icon">K</span> 战略建议与行动指南</h2>
+
+<div class="card">
+<h3>对于企业采购决策者</h3>
+<table>
+<tr><th>企业类型</th><th>推荐方案</th><th>理由</th></tr>
+<tr><td>大型企业/金融/政务</td><td>阿里悟空 或 腾讯ClawPro专有云</td><td>安全合规优先，全链路审计，私有化部署</td></tr>
+<tr><td>中小企业/创业公司</td><td>WorkBuddy企业版 或 CountBot</td><td>性价比高，开箱即用，快速验证ROI</td></tr>
+<tr><td>钉钉深度用户</td><td>阿里悟空（Beta）</td><td>原生集成，无缝升级，商业生态Skill</td></tr>
+<tr><td>微信/企业微信用户</td><td>QClaw + WorkBuddy组合</td><td>微信入口+C端体验，WorkBuddy处理复杂任务</td></tr>
+<tr><td>隐私敏感型</td><td>CoPaw 或 LobsterAI</td><td>全本地存储，数据不出域</td></tr>
+<tr><td>边缘/IoT/低功耗设备</td><td><strong style="color:#f472b6;">ZeroClaw</strong></td><td>Rust原生、&lt;4MB内存、&lt;10ms启动、硬件GPIO控制，OpenClaw无法胜任</td></tr>
+<tr><td>安全优先（政企/高校/券商）</td><td><strong style="color:#f472b6;">ZeroClaw</strong> 或 腾讯ClawPro专有云</td><td>ZeroClaw编译时安全+六层防御；ClawPro工信部认证+私有化部署</td></tr>
+<tr><td>跨国企业</td><td>Anthropic Claude Cowork + 本地平台</td><td>全球合规+本地化双轨</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h3>对于投资决策者</h3>
+<table>
+<tr><th>投资方向</th><th>逻辑</th><th>关注标的</th></tr>
+<tr><td>平台型巨头</td><td>全栈能力+生态壁垒，确定性最高</td><td>阿里巴巴(9988.HK)、腾讯(0700.HK)</td></tr>
+<tr><td>安全合规方案</td><td>OpenClaw漏洞创造刚需，受益确定性高</td><td>安全审计/沙箱方案商</td></tr>
+<tr><td>垂直行业落地</td><td>高护城河、已验证ROI（如慧算账提效50%）</td><td>财税/金融/医药Agent方案商</td></tr>
+<tr><td>国产替代</td><td>政策驱动+安全危机，中期确定性高</td><td>智谱AI、月之暗面、CoPaw生态</td></tr>
+<tr><td>基础设施建设</td><td>Token消耗爆发式增长，算力/云服务受益</td><td>国产GPU/算力租赁/云服务</td></tr>
+<tr style="background: rgba(244,114,182,0.05);"><td><strong style="color:#f472b6;">开源基础设施层 🦀</strong></td><td>OpenClaw安全危机下，Rust原生Agent Runtime的技术替代价值；边缘AI长期趋势</td><td><strong style="color:#f472b6;">ZeroClaw生态</strong>（关注商业实体化进展）</td></tr>
+</table>
+</div>
+</section>
+
+<!-- ==================== 11. 追踪清单 ==================== -->
+<section class="section">
+<h2 class="section-title"><span class="icon">L</span> 关键追踪清单</h2>
+
+<table>
+<tr><th>#</th><th>追踪事项</th><th>时间节点</th><th>影响</th><th>监测来源</th></tr>
+<tr>
+  <td>1</td><td>腾讯WorkBuddy企业版涨价(154%)执行及市场反应</td><td>2026年5月15日</td><td>🔴 高</td>
+  <td><a href="https://cloud.tencent.com/product/adp" target="_blank">腾讯云公告</a></td>
+</tr>
+<tr>
+  <td>2</td><td>阿里悟空正式商用定价及客户转化数据</td><td>2026年H2</td><td>🔴 高</td>
+  <td><a href="https://www.alibabagroup.com" target="_blank">阿里集团</a></td>
+</tr>
+<tr>
+  <td>3</td><td>OpenClaw安全漏洞修复进展及社区分叉动态</td><td>持续</td><td>🔴 高</td>
+  <td><a href="https://github.com/openclaw" target="_blank">GitHub</a></td>
+</tr>
+<tr>
+  <td>4</td><td>Anthropic Claude Cowork企业市场份额变化</td><td>季度</td><td>🟡 中</td>
+  <td><a href="https://www.visualcapitalist.com" target="_blank">Visual Capitalist</a></td>
+</tr>
+<tr>
+  <td>5</td><td>工信部/国安部后续AI Agent监管政策</td><td>持续</td><td>🔴 高</td>
+  <td><a href="https://www.cics-cert.org.cn" target="_blank">国家工信安全中心</a></td>
+</tr>
+<tr>
+  <td>6</td><td>MiniMax/智谱AI港股估值回调风险</td><td>持续</td><td>🟡 中</td>
+  <td><a href="https://www.hkex.com.hk" target="_blank">港交所</a></td>
+</tr>
+<tr>
+  <td>7</td><td>字节ArkClaw/飞书aily企业版定价发布</td><td>2026年</td><td>🟡 中</td>
+  <td><a href="https://www.bytedance.com" target="_blank">字节跳动</a></td>
+</tr>
+<tr>
+  <td>8</td><td>财富500强AI Agent部署率季度更新</td><td>季度</td><td>🟡 中</td>
+  <td><a href="https://www.gartner.com" target="_blank">Gartner</a></td>
+</tr>
+<tr>
+  <td>9</td><td>OpenAI Codex用户增长及企业功能更新</td><td>持续</td><td>🟡 中</td>
+  <td><a href="https://openai.com" target="_blank">OpenAI</a></td>
+</tr>
+<tr>
+  <td>10</td><td>美国MATCH法案进展及对AI技术流动影响</td><td>2026年</td><td>🔴 高</td>
+  <td><a href="https://www.congress.gov" target="_blank">美国国会</a></td>
+</tr>
+</table>
+</section>
+
+<!-- ==================== 12. 数据来源 ==================== -->
+<section class="section">
+<h2 class="section-title"><span class="icon">E</span> 数据来源汇总</h2>
+
+<div style="display:grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+<div class="card">
+<h4>政府/监管机构</h4>
+<ul style="font-size:13px; color:var(--text-secondary);">
+<li>国家工业信息安全发展研究中心</li>
+<li>工业和信息化部（工信部）</li>
+<li>国家安全部</li>
+<li>国家互联网信息办公室</li>
+</ul>
+</div>
+<div class="card">
+<h4>行业/市场数据</h4>
+<ul style="font-size:13px; color:var(--text-secondary);">
+<li>Gartner AI Agent Market Forecast</li>
+<li>ISG Buyers Guide™ for AI Agents</li>
+<li>Avasant Agentic AI Platforms 2026</li>
+<li>Visual Capitalist AI Market Share</li>
+<li>艾媒咨询、Precedence Research</li>
+</ul>
+</div>
+<div class="card">
+<h4>公司/产品数据</h4>
+<ul style="font-size:13px; color:var(--text-secondary);">
+<li>腾讯云官方文档/公告</li>
+<li>阿里巴巴集团官方公告</li>
+<li>Anthropic官方博客</li>
+<li>OpenAI官方博客</li>
+<li>MiniMax/智谱AI港交所公告</li>
+</ul>
+</div>
+<div class="card">
+<h4>媒体/分析</h4>
+<ul style="font-size:13px; color:var(--text-secondary);">
+<li>36氪、证券时报、每日经济新闻</li>
+<li>SCMP (South China Morning Post)</li>
+<li>The Next Web、TechCrunch</li>
+<li>CSDN、什么值得买、知乎</li>
+<li>复旦大学金融学术前沿</li>
+</ul>
+</div>
+</div>
+</section>
+
+</main>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="report-footer">
+<div class="container">
+<div style="display:grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+<div>
+<h4>免责声明</h4>
+<p>本报告基于公开信息整理分析，不构成任何投资建议或商业决策依据。所引用数据来源于政府网站、官方公告、行业报告及权威媒体，已尽可能标注来源链接。市场数据截至2026年5月8日，可能存在时间滞后。文中观点仅代表特定分析视角，投资者应独立判断并承担相应风险。AI Agent行业变化极快，建议定期更新分析。</p>
+</div>
+<div>
+<h4>报告信息</h4>
+<p>生成日期：2026年5月8日<br>
+分析框架：china-industry-insight v2.3<br>
+覆盖范围：全球 + 中国市场<br>
+分析深度：完整版（含政策/产业/资金/估值/情绪多维分析）<br>
+下次更新建议：2026年6月（阿里悟空商用定价后）</p>
+</div>
+</div>
+</div>
+</footer>
+
+</body>
+</html>
